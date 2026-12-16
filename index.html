@@ -2,29 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#0a0f1c">
 <title>Global Funding Partners</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
-body{background:#0a0f1c;color:#e8eefc;line-height:1.5}
-nav{background:#111a2e;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e2a45;position:sticky;top:0;z-index:10}
-nav h1{font-size:16px;color:#fff}
-nav a{color:#7fa9ff;text-decoration:none;font-size:13px;padding:8px 14px;border:1px solid #2a3d63;border-radius:8px}
-nav a:hover{background:#1a2742}
-.wrap{max-width:1000px;margin:0 auto;padding:24px 16px}
-h2{font-size:22px;margin-bottom:6px;color:#fff}
-.sub{color:#8a9bb8;font-size:13px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
-.stat{background:#111a2e;border:1px solid #1e2a45;border-radius:12px;padding:16px}
-.stat .lbl{font-size:11px;color:#8a9bb8;text-transform:uppercase;letter-spacing:0.5px}
-.stat .val{font-size:22px;font-weight:700;color:#fff;margin-top:6px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:#0a0f1c;color:#e8eefc;line-height:1.5;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+nav{background:#111a2e;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e2a45;position:sticky;top:0;z-index:10;gap:8px}
+nav h1{font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav a{color:#7fa9ff;text-decoration:none;font-size:12px;padding:7px 12px;border:1px solid #2a3d63;border-radius:8px;white-space:nowrap;flex-shrink:0}
+nav a:hover,nav a:active{background:#1a2742}
+.wrap{max-width:1000px;width:100%;margin:0 auto;padding:20px 14px;flex:1}
+h2{font-size:clamp(18px,5vw,22px);margin-bottom:6px;color:#fff}
+.sub{color:#8a9bb8;font-size:13px;margin-bottom:18px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.stat{background:#111a2e;border:1px solid #1e2a45;border-radius:12px;padding:14px}
+.stat .lbl{font-size:10px;color:#8a9bb8;text-transform:uppercase;letter-spacing:0.5px}
+.stat .val{font-size:20px;font-weight:700;color:#fff;margin-top:6px;word-break:break-word}
 .stat .sml{font-size:11px;color:#5f7091;margin-top:4px}
-.card{background:#111a2e;border:1px solid #1e2a45;border-radius:12px;padding:18px;margin-bottom:18px}
-.card h3{font-size:15px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card{background:#111a2e;border:1px solid #1e2a45;border-radius:12px;padding:16px;margin-bottom:16px}
+.card h3{font-size:14px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .card h3 i{color:#4d9dff}
-.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .p-card{background:#0f1830;border:1px solid #1e2a45;border-radius:10px;overflow:hidden}
 .p-card img{width:100%;height:120px;object-fit:cover;display:block}
 .p-card .body{padding:12px}
@@ -33,31 +35,47 @@ h2{font-size:22px;margin-bottom:6px;color:#fff}
 .p-card p{font-size:11px;color:#8a9bb8;margin-bottom:6px}
 .p-card .amt{font-size:13px;font-weight:700;color:#4d9dff}
 .p-card .ret{font-size:10px;color:#22c07a;margin-top:2px}
-.pend{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #1e2a45;cursor:pointer}
+.pend{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #1e2a45;cursor:pointer;gap:8px;flex-wrap:wrap}
 .pend:last-child{border-bottom:none}
-.pend:hover{background:#0f1830}
+.pend:hover,.pend:active{background:#0f1830}
 .pend .name{font-weight:600;color:#fff;font-size:13px}
 .pend .proj{font-size:11px;color:#8a9bb8;margin-top:2px}
-.pend .amt{font-weight:700;color:#4d9dff;font-size:13px}
-.pend .chk{background:#1a2742;border:1px solid #2a3d63;color:#7fa9ff;font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer}
-.detail{background:#0f1830;border:1px solid #2a3d63;border-radius:10px;padding:16px;margin-top:14px}
-.detail .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #1e2a45;font-size:13px}
+.pend .right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pend .amt{font-weight:700;color:#4d9dff;font-size:13px;white-space:nowrap}
+.pend .chk{background:#1a2742;border:1px solid #2a3d63;color:#7fa9ff;font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.detail{background:#0f1830;border:1px solid #2a3d63;border-radius:10px;padding:14px;margin-top:14px;overflow-x:auto}
+.detail .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #1e2a45;font-size:12px;gap:10px}
 .detail .row:last-child{border-bottom:none}
-.detail .row .k{color:#8a9bb8}
-.detail .row .v{color:#fff;font-weight:600}
-.country{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.detail .row .k{color:#8a9bb8;flex-shrink:0}
+.detail .row .v{color:#fff;font-weight:600;text-align:right;word-break:break-word}
+.country{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .c-item{background:#0f1830;border:1px solid #1e2a45;border-radius:10px;padding:14px}
-.c-item .c-name{font-weight:700;color:#fff;font-size:14px}
-.c-item .c-amt{font-size:18px;font-weight:700;color:#4d9dff;margin:6px 0}
+.c-item .c-name{font-weight:700;color:#fff;font-size:13px}
+.c-item .c-amt{font-size:17px;font-weight:700;color:#4d9dff;margin:6px 0;word-break:break-word}
 .c-item .c-curr{font-size:11px;color:#5f7091}
 .c-item .c-note{font-size:11px;color:#8a9bb8;margin-top:8px}
 .prog{height:5px;background:#1e2a45;border-radius:4px;margin-top:8px;overflow:hidden}
 .prog div{height:100%;background:linear-gradient(90deg,#0a6cff,#4d9dff);border-radius:4px}
-footer{text-align:center;padding:20px;color:#5f7091;font-size:11px;border-top:1px solid #1e2a45;margin-top:30px}
-.test{background:#0f1830;border:1px solid #1e2a45;border-radius:10px;padding:14px;font-size:12px;color:#c5d2ea;margin-bottom:10px}
-.test b{color:#fff;display:block;font-size:13px;margin-bottom:4px}
-.test .role{color:#8a9bb8;font-size:11px;margin-top:6px}
-@media(max-width:600px){nav h1{font-size:13px}.wrap{padding:16px 12px}h2{font-size:18px}}
+footer{text-align:center;padding:18px 12px;color:#5f7091;font-size:11px;border-top:1px solid #1e2a45;margin-top:20px}
+.test{background:#0f1830;border:1px solid #1e2a45;border-radius:10px;padding:13px;font-size:12px;color:#c5d2ea;margin-bottom:10px;line-height:1.6}
+.test b{color:#fff;display:block;font-size:12px;margin-bottom:4px;font-weight:600}
+.hidden{display:none!important}
+@media(max-width:480px){
+  nav h1{font-size:12px}
+  nav a{font-size:11px;padding:6px 10px}
+  .wrap{padding:16px 10px}
+  .grid{grid-template-columns:1fr 1fr;gap:8px}
+  .stat{padding:12px}
+  .stat .val{font-size:17px}
+  .card{padding:14px}
+  .proj{grid-template-columns:1fr}
+  .country{grid-template-columns:1fr}
+  .pend{flex-direction:column;align-items:flex-start}
+  .pend .right{width:100%;justify-content:space-between}
+}
+@media(max-width:340px){
+  .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -82,10 +100,10 @@ footer{text-align:center;padding:20px;color:#5f7091;font-size:11px;border-top:1p
   <div class="card">
     <h3><i class="fas fa-images"></i> Real projects we invested in</h3>
     <div class="proj">
-      <div class="p-card"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80"><div class="body"><span class="tag">Renewable Energy</span><h4>Volta Solar Micro-Grid</h4><p>🇬🇭 Ghana · Kwame Asante</p><div class="amt">GHS 1,800,000</div><div class="ret">↗ 2.4x return</div></div></div>
-      <div class="p-card"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80"><div class="body"><span class="tag">Agribusiness</span><h4>Rift Valley Agro-Processing</h4><p>🇰🇪 Kenya · Grace Wanjiru</p><div class="amt">KES 3,200,000</div><div class="ret">↗ 3.1x return</div></div></div>
-      <div class="p-card"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"><div class="body"><span class="tag">Logistics</span><h4>Gauteng Freight Hub</h4><p>🇿🇦 South Africa · Thabo Mokoena</p><div class="amt">ZAR 6,500,000</div><div class="ret">↗ 2.8x return</div></div></div>
-      <div class="p-card"><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80"><div class="body"><span class="tag">Agriculture</span><h4>Copperbelt Agri Expansion</h4><p>🇿🇲 Zambia · Mutale Chanda</p><div class="amt">ZMW 4,000,000</div><div class="ret">↗ 2.2x return</div></div></div>
+      <div class="p-card"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80" alt="Solar project"><div class="body"><span class="tag">Renewable Energy</span><h4>Volta Solar Micro-Grid</h4><p>🇬🇭 Ghana · Kwame Asante</p><div class="amt">GHS 1,800,000</div><div class="ret">↗ 2.4x return</div></div></div>
+      <div class="p-card"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80" alt="Agro project"><div class="body"><span class="tag">Agribusiness</span><h4>Rift Valley Agro-Processing</h4><p>🇰🇪 Kenya · Grace Wanjiru</p><div class="amt">KES 3,200,000</div><div class="ret">↗ 3.1x return</div></div></div>
+      <div class="p-card"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80" alt="Logistics project"><div class="body"><span class="tag">Logistics</span><h4>Gauteng Freight Hub</h4><p>🇿🇦 South Africa · Thabo Mokoena</p><div class="amt">ZAR 6,500,000</div><div class="ret">↗ 2.8x return</div></div></div>
+      <div class="p-card"><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80" alt="Agri project"><div class="body"><span class="tag">Agriculture</span><h4>Copperbelt Agri Expansion</h4><p>🇿🇲 Zambia · Mutale Chanda</p><div class="amt">ZMW 4,000,000</div><div class="ret">↗ 2.2x return</div></div></div>
     </div>
   </div>
 
@@ -131,7 +149,7 @@ const pending=[
 document.getElementById('pendingList').innerHTML=pending.map((p,i)=>`
 <div class="pend" onclick="showDetail(${i})">
   <div><div class="name">${p.name}</div><div class="proj">${p.country} · ${p.project}</div></div>
-  <div style="display:flex;align-items:center;gap:10px"><div class="amt">${p.currency} ${p.amount}</div><button class="chk">Check</button></div>
+  <div class="right"><div class="amt">${p.currency} ${p.amount}</div><button class="chk" type="button">Check</button></div>
 </div>`).join('');
 
 function showDetail(i){
@@ -151,4 +169,4 @@ function showDetail(i){
 }
 </script>
 </body>
-  </html>
+</html>
