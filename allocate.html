@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allocate · Global Funding Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#0a0f1c;color:#e8eefc;line-height:1.5}
+nav{background:#111a2e;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e2a45;position:sticky;top:0;z-index:10}
+nav h1{font-size:16px;color:#fff}
+nav a{color:#7fa9ff;text-decoration:none;font-size:13px;padding:8px 14px;border:1px solid #2a3d63;border-radius:8px}
+nav a:hover{background:#1a2742}
+.wrap{max-width:700px;margin:0 auto;padding:24px 16px}
+h2{font-size:20px;margin-bottom:6px;color:#fff}
+.sub{color:#8a9bb8;font-size:13px;margin-bottom:20px}
+.card{background:#111a2e;border:1px solid #1e2a45;border-radius:12px;padding:20px}
+label{display:block;font-size:11px;font-weight:600;color:#8a9bb8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;margin-top:14px}
+input,select{width:100%;padding:11px 13px;background:#0a0f1c;border:1px solid #2a3d63;border-radius:8px;color:#fff;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#0a6cff;box-shadow:0 0 0 3px rgba(10,108,255,0.15)}
+input::placeholder{color:#5f7091}
+input:disabled,select:disabled{opacity:0.5;cursor:not-allowed}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info{background:#0f1830;border:1px solid #2a3d63;border-radius:10px;padding:14px;margin-top:16px}
+.info .lbl{font-size:11px;color:#8a9bb8;text-transform:uppercase;letter-spacing:0.5px}
+.info .amt{font-size:24px;font-weight:700;color:#4d9dff;margin-top:6px}
+.info .note{font-size:12px;color:#8a9bb8;margin-top:6px}
+.warn{background:rgba(255,194,75,0.08);border:1px solid rgba(255,194,75,0.3);color:#ffdc9e;font-size:12px;padding:10px 14px;border-radius:8px;margin-top:14px}
+button{width:100%;background:linear-gradient(145deg,#0a6cff,#0047b3);color:#fff;border:none;padding:14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;margin-top:20px}
+button:disabled{opacity:0.4;cursor:not-allowed}
+button:hover:not(:disabled){transform:translateY(-1px)}
+.success{background:rgba(34,192,122,0.12);border:1px solid rgba(34,192,122,0.4);color:#a8f0c8;padding:14px 16px;border-radius:10px;margin-top:16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px}
+.success i{color:#22c07a;font-size:18px}
+.hidden{display:none!important}
+footer{text-align:center;padding:20px;color:#5f7091;font-size:11px;border-top:1px solid #1e2a45;margin-top:30px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1><i class="fas fa-university"></i> Global Funding Partners</h1>
+  <a href="/"><i class="fas fa-arrow-left"></i> Home</a>
+</nav>
+
+<div class="wrap">
+  <h2>Allocate Capital</h2>
+  <p class="sub">All transfers are processed through Royal Bank of Canada (RBC).</p>
+
+  <form class="card" id="form">
+    <label>Country *</label>
+    <select id="country" required>
+      <option value="">-- Select country --</option>
+      <option value="Ghana">🇬🇭 Ghana (GHS)</option>
+      <option value="Kenya">🇰🇪 Kenya (KES)</option>
+      <option value="Zambia">🇿🇲 Zambia (ZMW)</option>
+      <option value="South Africa">🇿🇦 South Africa (ZAR)</option>
+    </select>
+
+    <div id="warn" class="warn hidden"></div>
+
+    <div class="row">
+      <div><label>Beneficiary name *</label><input id="name" placeholder="Kwame Mensah" required disabled></div>
+      <div><label>Project name *</label><input id="proj" placeholder="Solar farm phase II" required disabled></div>
+    </div>
+
+    <div class="row">
+      <div><label>Bank name *</label><input id="bank" placeholder="Ecobank" required disabled></div>
+      <div><label>Account number *</label><input id="acc" placeholder="1234567890" required disabled></div>
+    </div>
+
+    <div id="extras" class="hidden">
+      <div class="row">
+        <div><label id="idLbl">ID type *</label><select id="idType" disabled></select></div>
+        <div><label id="idNumLbl">ID number *</label><input id="idNum" required disabled></div>
+      </div>
+      <div class="row">
+        <div><label id="routeLbl">Routing / SWIFT *</label><input id="route" required disabled></div>
+        <div><label id="phoneLbl">Phone number *</label><input id="phone" required disabled></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div><label>Capital amount *</label><input id="amount" type="number" placeholder="2000000" min="1" required disabled></div>
+      <div><label>Allocation %</label>
+        <select id="pct" disabled>
+          <option value="10">10% (prep)</option>
+          <option value="20">20%</option>
+          <option value="30">30%</option>
+          <option value="50">50%</option>
+          <option value="100">100% (full)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="lbl">Amount to allocate</div>
+      <div class="amt" id="preview">0</div>
+      <div class="note" id="note">Select a country first</div>
+    </div>
+
+    <button type="submit" id="submit" disabled><i class="fas fa-check"></i> Allocate funds via RBC</button>
+  </form>
+
+  <div id="success" class="success hidden">
+    <i class="fas fa-check-circle"></i>
+    <span>✅ Approved — this amount has been allocated via Royal Bank of Canada. Awaiting registration fee settlement.</span>
+  </div>
+</div>
+
+<footer><i class="fas fa-university"></i> Global Funding Partners · All transactions via Royal Bank of Canada</footer>
+
+<script>
+const cfg={
+Ghana:{cur:'GHS',flag:'🇬🇭',ids:['Ghana Card','Passport'],idLbl:'Ghana Card / Passport',routeLbl:'Bank Sort Code / SWIFT',phoneLbl:'Ghana Mobile (+233)',bankPh:'e.g. Ecobank Ghana',accPh:'10-digit account',idPh:'GHA-123456789-0',routePh:'ECOCGHAC',phonePh:'+233 XX XXX XXXX',warn:'Ghana requires: Ghana Card/Passport, Bank Sort Code/SWIFT & Ghana mobile.'},
+Kenya:{cur:'KES',flag:'🇰🇪',ids:['National ID','Passport'],idLbl:'National ID / Passport',routeLbl:'Bank SWIFT / Branch Code',phoneLbl:'Kenya Mobile (+254)',bankPh:'e.g. KCB Bank',accPh:'12-digit account',idPh:'12345678',routePh:'KCBLKENX',phonePh:'+254 XXX XXX XXX',warn:'Kenya requires: National ID/Passport, Bank SWIFT/Branch Code & Kenya mobile.'},
+Zambia:{cur:'ZMW',flag:'🇿🇲',ids:['National ID','Passport'],idLbl:'National ID / Passport',routeLbl:'Bank SWIFT / Sort Code',phoneLbl:'Zambia Mobile (+260)',bankPh:'e.g. Zanaco',accPh:'13-digit account',idPh:'123456/78/9',routePh:'ZANAZMLX',phonePh:'+260 XXX XXX XXX',warn:'Zambia requires: National ID/Passport, Bank SWIFT/Sort Code & Zambia mobile.'},
+'South Africa':{cur:'ZAR',flag:'🇿🇦',ids:['SA ID','Passport'],idLbl:'SA ID / Passport',routeLbl:'Branch Code (6 digits)',phoneLbl:'SA Mobile (+27)',bankPh:'e.g. Standard Bank',accPh:'10-11 digit account',idPh:'8001015009087',routePh:'051001',phonePh:'+27 XX XXX XXXX',warn:'South Africa requires: SA ID/Passport, Branch Code (6 digits) & SA mobile.'}
+};
+
+const $=id=>document.getElementById(id);
+const country=$('country'),name=$('name'),proj=$('proj'),bank=$('bank'),acc=$('acc'),idType=$('idType'),idNum=$('idNum'),route=$('route'),phone=$('phone'),amount=$('amount'),pct=$('pct'),submit=$('submit'),preview=$('preview'),note=$('note'),warn=$('warn'),extras=$('extras');
+
+function setEnabled(on){[name,proj,bank,acc,idType,idNum,route,phone,amount,pct,submit].forEach(el=>el.disabled=!on)}
+
+country.addEventListener('change',()=>{
+  const c=country.value;
+  if(!c){setEnabled(false);warn.classList.add('hidden');extras.classList.add('hidden');preview.textContent='0';note.textContent='Select a country first';return}
+  const f=cfg[c];
+  setEnabled(true);extras.classList.remove('hidden');
+  warn.classList.remove('hidden');warn.textContent=f.warn;
+  $('idLbl').innerHTML=f.idLbl+' *';$('idNumLbl').innerHTML=f.idLbl+' number *';
+  $('routeLbl').innerHTML=f.routeLbl+' *';$('phoneLbl').innerHTML=f.phoneLbl+' *';
+  idType.innerHTML=f.ids.map(t=>`<option>${t}</option>`).join('');
+  bank.placeholder=f.bankPh;acc.placeholder=f.accPh;idNum.placeholder=f.idPh;route.placeholder=f.routePh;phone.placeholder=f.phonePh;
+  update();
+});
+
+function update(){
+  const c=country.value;if(!c)return;
+  const amt=parseFloat(amount.value)||0,p=parseFloat(pct.value)||10;
+  const alloc=amt*(p/100);
+  preview.textContent=cfg[c].cur+' '+alloc.toLocaleString();
+  note.textContent=p===100?'100% full release':`${p}% allocated · ${100-p}% reserved for prep & hold`;
+}
+amount.addEventListener('input',update);pct.addEventListener('change',update);
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const c=country.value;
+  const fields=[name,proj,bank,acc,idNum,route,phone,amount];
+  for(const f of fields){if(!f.value.trim()){alert('Please fill all required fields');return}}
+  const prefixes={Ghana:'+233',Kenya:'+254',Zambia:'+260','South Africa':'+27'};
+  if(!phone.value.startsWith(prefixes[c])){alert(`Phone must start with ${prefixes[c]}`);return}
+  $('success').classList.remove('hidden');
+  $('success').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+setEnabled(false);
+</script>
+</body>
+</html>
