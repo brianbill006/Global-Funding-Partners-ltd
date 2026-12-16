@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Funding Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#0a0f1c;color:#e8eefc;line-height:1.5}
+nav{background:#111a2e;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e2a45;position:sticky;top:0;z-index:10}
+nav h1{font-size:16px;color:#fff}
+nav a{color:#7fa9ff;text-decoration:none;font-size:13px;padding:8px 14px;border:1px solid #2a3d63;border-radius:8px}
+nav a:hover{background:#1a2742}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px}
+h2{font-size:22px;margin-bottom:6px;color:#fff}
+.sub{color:#8a9bb8;font-size:13px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:#111a2e;border:1px solid #1e2a45;border-radius:12px;padding:16px}
+.stat .lbl{font-size:11px;color:#8a9bb8;text-transform:uppercase;letter-spacing:0.5px}
+.stat .val{font-size:22px;font-weight:700;color:#fff;margin-top:6px}
+.stat .sml{font-size:11px;color:#5f7091;margin-top:4px}
+.card{background:#111a2e;border:1px solid #1e2a45;border-radius:12px;padding:18px;margin-bottom:18px}
+.card h3{font-size:15px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card h3 i{color:#4d9dff}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.p-card{background:#0f1830;border:1px solid #1e2a45;border-radius:10px;overflow:hidden}
+.p-card img{width:100%;height:120px;object-fit:cover;display:block}
+.p-card .body{padding:12px}
+.p-card .tag{font-size:10px;color:#ffc24b;background:rgba(255,194,75,0.1);padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:6px}
+.p-card h4{font-size:13px;color:#fff;margin-bottom:4px}
+.p-card p{font-size:11px;color:#8a9bb8;margin-bottom:6px}
+.p-card .amt{font-size:13px;font-weight:700;color:#4d9dff}
+.p-card .ret{font-size:10px;color:#22c07a;margin-top:2px}
+.pend{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #1e2a45;cursor:pointer}
+.pend:last-child{border-bottom:none}
+.pend:hover{background:#0f1830}
+.pend .name{font-weight:600;color:#fff;font-size:13px}
+.pend .proj{font-size:11px;color:#8a9bb8;margin-top:2px}
+.pend .amt{font-weight:700;color:#4d9dff;font-size:13px}
+.pend .chk{background:#1a2742;border:1px solid #2a3d63;color:#7fa9ff;font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer}
+.detail{background:#0f1830;border:1px solid #2a3d63;border-radius:10px;padding:16px;margin-top:14px}
+.detail .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #1e2a45;font-size:13px}
+.detail .row:last-child{border-bottom:none}
+.detail .row .k{color:#8a9bb8}
+.detail .row .v{color:#fff;font-weight:600}
+.country{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.c-item{background:#0f1830;border:1px solid #1e2a45;border-radius:10px;padding:14px}
+.c-item .c-name{font-weight:700;color:#fff;font-size:14px}
+.c-item .c-amt{font-size:18px;font-weight:700;color:#4d9dff;margin:6px 0}
+.c-item .c-curr{font-size:11px;color:#5f7091}
+.c-item .c-note{font-size:11px;color:#8a9bb8;margin-top:8px}
+.prog{height:5px;background:#1e2a45;border-radius:4px;margin-top:8px;overflow:hidden}
+.prog div{height:100%;background:linear-gradient(90deg,#0a6cff,#4d9dff);border-radius:4px}
+footer{text-align:center;padding:20px;color:#5f7091;font-size:11px;border-top:1px solid #1e2a45;margin-top:30px}
+.test{background:#0f1830;border:1px solid #1e2a45;border-radius:10px;padding:14px;font-size:12px;color:#c5d2ea;margin-bottom:10px}
+.test b{color:#fff;display:block;font-size:13px;margin-bottom:4px}
+.test .role{color:#8a9bb8;font-size:11px;margin-top:6px}
+@media(max-width:600px){nav h1{font-size:13px}.wrap{padding:16px 12px}h2{font-size:18px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1><i class="fas fa-university"></i> Global Funding Partners</h1>
+  <a href="/allocate"><i class="fas fa-plus"></i> Allocate</a>
+</nav>
+
+<div class="wrap">
+
+  <h2>We fund profitable projects</h2>
+  <p class="sub">Investing up to $20,000,000 per project across Ghana, Kenya, Zambia & South Africa — via Royal Bank of Canada.</p>
+
+  <div class="grid">
+    <div class="stat"><div class="lbl">Total invested</div><div class="val">$20,000,000</div><div class="sml">+22.6% growth</div></div>
+    <div class="stat"><div class="lbl">Active projects</div><div class="val">126</div><div class="sml">4 countries</div></div>
+    <div class="stat"><div class="lbl">Success rate</div><div class="val">94%</div><div class="sml">Profitable exits</div></div>
+    <div class="stat"><div class="lbl">Ghana focus</div><div class="val">GHS 20M</div><div class="sml">24 pending · 6 started</div></div>
+  </div>
+
+  <div class="card">
+    <h3><i class="fas fa-images"></i> Real projects we invested in</h3>
+    <div class="proj">
+      <div class="p-card"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80"><div class="body"><span class="tag">Renewable Energy</span><h4>Volta Solar Micro-Grid</h4><p>🇬🇭 Ghana · Kwame Asante</p><div class="amt">GHS 1,800,000</div><div class="ret">↗ 2.4x return</div></div></div>
+      <div class="p-card"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80"><div class="body"><span class="tag">Agribusiness</span><h4>Rift Valley Agro-Processing</h4><p>🇰🇪 Kenya · Grace Wanjiru</p><div class="amt">KES 3,200,000</div><div class="ret">↗ 3.1x return</div></div></div>
+      <div class="p-card"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"><div class="body"><span class="tag">Logistics</span><h4>Gauteng Freight Hub</h4><p>🇿🇦 South Africa · Thabo Mokoena</p><div class="amt">ZAR 6,500,000</div><div class="ret">↗ 2.8x return</div></div></div>
+      <div class="p-card"><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80"><div class="body"><span class="tag">Agriculture</span><h4>Copperbelt Agri Expansion</h4><p>🇿🇲 Zambia · Mutale Chanda</p><div class="amt">ZMW 4,000,000</div><div class="ret">↗ 2.2x return</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><i class="fas fa-globe-africa"></i> Country exposure</h3>
+    <div class="country">
+      <div class="c-item"><div class="c-name">🇬🇭 Ghana</div><div class="c-amt">GHS 20.0M</div><div class="c-curr">Ghanaian Cedi</div><div class="prog"><div style="width:18%;background:#ffc24b"></div></div><div class="c-note">24 pending · 6 started · +12%</div></div>
+      <div class="c-item"><div class="c-name">🇰🇪 Kenya</div><div class="c-amt">KES 42.5M</div><div class="c-curr">Kenyan Shilling</div><div class="prog"><div style="width:65%"></div></div><div class="c-note">18 active · 3 pending · +24%</div></div>
+      <div class="c-item"><div class="c-name">🇿🇲 Zambia</div><div class="c-amt">ZMW 16.2M</div><div class="c-curr">Zambian Kwacha</div><div class="prog"><div style="width:40%"></div></div><div class="c-note">11 active · 1 pending · +17%</div></div>
+      <div class="c-item"><div class="c-name">🇿🇦 South Africa</div><div class="c-amt">ZAR 31.0M</div><div class="c-curr">South African Rand</div><div class="prog"><div style="width:78%"></div></div><div class="c-note">27 active · 2 pending · +31%</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><i class="fas fa-hourglass-half"></i> Pending allocations</h3>
+    <div id="pendingList"></div>
+    <div id="detailBox" class="detail hidden"></div>
+  </div>
+
+  <div class="card">
+    <h3><i class="fas fa-quote-right"></i> Client testimonials</h3>
+    <div class="test"><b>"Allocated KES 3.2M to our agro project in Kenya via RBC. Funds arrived fast."</b>— Grace Wanjiru · CEO, Rift Valley Foods · Kenya</div>
+    <div class="test"><b>"Received GHS 1.8M for solar micro-grid in Ghana. Professional team."</b>— Kwame Asante · Volta Solar · Ghana</div>
+    <div class="test"><b>"Secured R 6.5M for logistics hub in South Africa via RBC."</b>— Thabo Mokoena · Gauteng Freight · South Africa</div>
+    <div class="test"><b>"Zambia operations expanded with K 4M from GFP via RBC."</b>— Mutale Chanda · Copperbelt Agri · Zambia</div>
+  </div>
+
+</div>
+
+<footer><i class="fas fa-university"></i> Global Funding Partners · All transactions via Royal Bank of Canada</footer>
+
+<script>
+const pending=[
+{name:'Ama Serwaa',project:'Accra tech hub',country:'🇬🇭 Ghana',currency:'GHS',amount:'1,200,000',bank:'Ecobank Ghana',account:'****6789',id:'GHA-123456789-0',phone:'+233 24 123 4567',status:'Awaiting registration fee'},
+{name:'John Kamau',project:'Nairobi logistics',country:'🇰🇪 Kenya',currency:'KES',amount:'3,800,000',bank:'KCB Bank',account:'****4321',id:'12345678',phone:'+254 712 345 678',status:'Awaiting registration fee'},
+{name:'Mutale Chanda',project:'Lusaka agro',country:'🇿🇲 Zambia',currency:'ZMW',amount:'2,100,000',bank:'Zanaco',account:'****9876',id:'123456/78/9',phone:'+260 97 123 4567',status:'Preparation in progress'},
+{name:'Thabo Mokoena',project:'Cape Town solar',country:'🇿🇦 South Africa',currency:'ZAR',amount:'5,000,000',bank:'Standard Bank',account:'****1122',id:'8001015009087',phone:'+27 82 123 4567',status:'Awaiting registration fee'},
+{name:'Efua Asante',project:'Kumasi textiles',country:'🇬🇭 Ghana',currency:'GHS',amount:'900,000',bank:'GCB Bank',account:'****5566',id:'GHA-987654321-0',phone:'+233 20 987 6543',status:'Pending verification'},
+{name:'James Ochieng',project:'Mombasa port',country:'🇰🇪 Kenya',currency:'KES',amount:'7,200,000',bank:'Equity Bank',account:'****3344',id:'87654321',phone:'+254 722 987 654',status:'Awaiting registration fee'},
+{name:'Naledi Dlamini',project:'Durban manufacturing',country:'🇿🇦 South Africa',currency:'ZAR',amount:'9,100,000',bank:'FNB',account:'****7788',id:'9202025009081',phone:'+27 71 987 6543',status:'Preparation in progress'}
+];
+
+document.getElementById('pendingList').innerHTML=pending.map((p,i)=>`
+<div class="pend" onclick="showDetail(${i})">
+  <div><div class="name">${p.name}</div><div class="proj">${p.country} · ${p.project}</div></div>
+  <div style="display:flex;align-items:center;gap:10px"><div class="amt">${p.currency} ${p.amount}</div><button class="chk">Check</button></div>
+</div>`).join('');
+
+function showDetail(i){
+  const p=pending[i];
+  document.getElementById('detailBox').innerHTML=`
+    <div class="row"><span class="k">Beneficiary</span><span class="v">${p.name}</span></div>
+    <div class="row"><span class="k">Project</span><span class="v">${p.project}</span></div>
+    <div class="row"><span class="k">Country</span><span class="v">${p.country}</span></div>
+    <div class="row"><span class="k">Capital allocated</span><span class="v">${p.currency} ${p.amount}</span></div>
+    <div class="row"><span class="k">Bank (via RBC)</span><span class="v">${p.bank}</span></div>
+    <div class="row"><span class="k">Account</span><span class="v">${p.account}</span></div>
+    <div class="row"><span class="k">ID number</span><span class="v">${p.id}</span></div>
+    <div class="row"><span class="k">Phone</span><span class="v">${p.phone}</span></div>
+    <div class="row"><span class="k">Status</span><span class="v" style="color:#ffc24b">${p.status}</span></div>`;
+  document.getElementById('detailBox').classList.remove('hidden');
+  document.getElementById('detailBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+  </html>
